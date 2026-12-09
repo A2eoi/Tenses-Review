@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English A2 • Grammar Review: Verb Tenses</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #14b8a6;
+    --bg: #f0fdfa;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #15803d;
+    --incorrect-bg: #fee2e2;
+    --incorrect-border: #dc2626;
+    --incorrect-text: #b91c1c;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background-color: var(--bg); color: var(--text); margin: 0; padding: 16px; line-height: 1.6; }
+  .container { max-width: 1020px; margin: 0 auto; background: var(--card-bg); border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); border: 1px solid var(--border); overflow: hidden; }
+  header { background: var(--primary); color: white; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  header h1 { margin: 0; font-size: 1.35rem; }
+  header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+  .score-badge { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 1rem; }
+
+  .tabs { display: flex; flex-wrap: wrap; background: #f1f5f9; border-bottom: 1px solid var(--border); padding: 8px 8px 0; gap: 6px; }
+  .tab-btn { background: transparent; border: none; padding: 10px 16px; font-size: 0.92rem; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 8px 8px 0 0; }
+  .tab-btn.active { background: var(--card-bg); color: var(--primary); border: 1px solid var(--border); border-bottom-color: var(--card-bg); margin-bottom: -1px; }
+
+  .tab-content { display: none; padding: 24px; }
+  .tab-content.active { display: block; }
+  .section-title { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-top: 0; margin-bottom: 6px; }
+  .instructions { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+
+  /* Quick Reference Box */
+  .ref-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.88rem; }
+  .ref-box summary { font-weight: 700; color: var(--primary); cursor: pointer; }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+  .ref-card { background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; }
+  .ref-card strong { color: var(--primary); display: block; margin-bottom: 3px; }
+  .ref-card span { color: #475569; font-size: 0.84rem; display: block; }
+
+  /* Exercise 1: Multiple Choice */
+  .q-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; margin-bottom: 8px; font-size: 0.96rem; }
+  .mc-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  .mc-option { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: white; cursor: pointer; font-size: 0.92rem; }
+  .mc-option:hover { background: #f0fdfa; }
+
+  /* Exercise 2: Gap Fill */
+  .gap-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .gap-row { padding: 11px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.96rem; }
+  .gap-row:last-child { border-bottom: none; }
+  .num-badge { display: inline-block; background: var(--primary); color: white; font-weight: 700; font-size: 0.8rem; padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+  input[type="text"] { padding: 5px 10px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 0.94rem; width: 175px; background: white; color: var(--text); }
+  input[type="text"]:focus { outline: none; border-color: var(--primary-light); }
+
+  /* Exercise 3: Mixed Story Dropdowns */
+  .story-box { background: #fafafa; border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px; font-size: 0.98rem; line-height: 2.1; }
+  .story-box select { padding: 4px 8px; border: 1.5px solid #94a3b8; border-radius: 5px; font-size: 0.92rem; font-weight: 600; background: white; color: var(--text); cursor: pointer; }
+
+  /* Feedback & Buttons */
+  .correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 600; }
+  .incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; }
+  .fb-tag { font-size: 0.85rem; font-weight: 700; margin-left: 8px; }
+  .fb-tag.ok { color: var(--correct-text); }
+  .fb-tag.err { color: var(--incorrect-text); }
+  .exp-note { display: none; margin-top: 6px; font-size: 0.85rem; color: #334155; background: #e2e8f0; padding: 6px 10px; border-radius: 5px; }
+  .exp-note.visible { display: block; }
+
+  .controls { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 0.92rem; cursor: pointer; border: none; }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-outline { background: white; border: 1px solid #94a3b8; color: var(--text); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .part-score { font-weight: 700; margin-left: auto; color: var(--primary); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>English A2 • Verb Tenses Review</h1>
+      <p>Present Simple • Present Continuous • Past Simple • Past Continuous • Going to</p>
+    </div>
+    <div class="score-badge" id="global-score">Total Score: 0 / 30</div>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">Part 1: Multiple Choice (1–10)</button>
+    <button type="button" class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">Part 2: Complete the Sentences (11–20)</button>
+    <button type="button" class="tab-btn" id="btn-tab3" onclick="switchTab('tab3')">Part 3: Mixed Tenses in Context (21–30)</button>
+  </div>
+
+  <!-- PART 1 -->
+  <div id="tab1" class="tab-content active">
+    <h2 class="section-title">Part 1 — Choose the Correct Option (1–10)</h2>
+    <p class="instructions">Read each sentence carefully, look at the time expressions, and choose the correct verb form.</p>
+
+    <details class="ref-box">
+      <summary>Quick Grammar Guide (Click to open)</summary>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <strong>Present Simple</strong>
+          <span>Habits, routines &amp; facts. Clues: <em>always, usually, every day, on Mondays</em>.</span>
+        </div>
+        <div class="ref-card">
+          <strong>Present Continuous</strong>
+          <span>Actions happening now or temporary situations. Clues: <em>now, right now, at the moment, Look!</em></span>
+        </div>
+        <div class="ref-card">
+          <strong>Past Simple</strong>
+          <span>Finished actions in the past. Clues: <em>yesterday, last week, in 2020, two days ago</em>.</span>
+        </div>
+        <div class="ref-card">
+          <strong>Past Continuous</strong>
+          <span>Actions in progress at a specific moment in the past. Clues: <em>at 8 pm yesterday, while, when...</em></span>
+        </div>
+        <div class="ref-card">
+          <strong>Be going to + infinitive</strong>
+          <span>Future plans, intentions &amp; predictions with evidence. Clues: <em>tomorrow, next weekend, Look at those clouds!</em></span>
+        </div>
+      </div>
+    </details>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-title">1. My sister usually _______ to work by bus, but today she is walking. <span class="fb-tag" id="fb1-1"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-1-0"><input type="radio" name="q1" value="0"> A) is going</label>
+        <label class="mc-option" id="lbl-1-1"><input type="radio" name="q1" value="1"> B) goes</label>
+        <label class="mc-option" id="lbl-1-2"><input type="radio" name="q1" value="2"> C) went</label>
+      </div>
+      <div class="exp-note" id="exp1-1">Present Simple ("goes") for routines with "usually".</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-title">2. Be quiet, please! The baby _______ at the moment. <span class="fb-tag" id="fb1-2"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-2-0"><input type="radio" name="q2" value="0"> A) sleeps</label>
+        <label class="mc-option" id="lbl-2-1"><input type="radio" name="q2" value="1"> B) was sleeping</label>
+        <label class="mc-option" id="lbl-2-2"><input type="radio" name="q2" value="2"> C) is sleeping</label>
+      </div>
+      <div class="exp-note" id="exp1-2">Present Continuous ("is sleeping") for an action happening right now ("at the moment").</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-title">3. We _______ a fantastic film at the cinema last night. <span class="fb-tag" id="fb1-3"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-3-0"><input type="radio" name="q3" value="0"> A) saw</label>
+        <label class="mc-option" id="lbl-3-1"><input type="radio" name="q3" value="1"> B) were seeing</label>
+        <label class="mc-option" id="lbl-3-2"><input type="radio" name="q3" value="2"> C) are going to see</label>
+      </div>
+      <div class="exp-note" id="exp1-3">Past Simple ("saw") for a completed action in the past ("last night").</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-title">4. Look at those dark grey clouds! It _______ soon. <span class="fb-tag" id="fb1-4"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-4-0"><input type="radio" name="q4" value="0"> A) rains</label>
+        <label class="mc-option" id="lbl-4-1"><input type="radio" name="q4" value="1"> B) is going to rain</label>
+        <label class="mc-option" id="lbl-4-2"><input type="radio" name="q4" value="2"> C) was raining</label>
+      </div>
+      <div class="exp-note" id="exp1-4">"Going to" ("is going to rain") is used for predictions based on present evidence (the dark clouds).</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-title">5. At 9 o'clock yesterday evening, I _______ dinner with my family. <span class="fb-tag" id="fb1-5"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-5-0"><input type="radio" name="q5" value="0"> A) had</label>
+        <label class="mc-option" id="lbl-5-1"><input type="radio" name="q5" value="1"> B) am having</label>
+        <label class="mc-option" id="lbl-5-2"><input type="radio" name="q5" value="2"> C) was having</label>
+      </div>
+      <div class="exp-note" id="exp1-5">Past Continuous ("was having") describes an action in progress at a specific time in the past ("At 9 o'clock yesterday evening").</div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-title">6. _______ coffee in the morning? <span class="fb-tag" id="fb1-6"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-6-0"><input type="radio" name="q6" value="0"> A) Do you drink</label>
+        <label class="mc-option" id="lbl-6-1"><input type="radio" name="q6" value="1"> B) Are you drinking</label>
+        <label class="mc-option" id="lbl-6-2"><input type="radio" name="q6" value="2"> C) Were you drinking</label>
+      </div>
+      <div class="exp-note" id="exp1-6">Present Simple question ("Do you drink") for habits and daily routines.</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-title">7. Next summer, Tom and Sarah _______ around Italy by train. <span class="fb-tag" id="fb1-7"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-7-0"><input type="radio" name="q7" value="0"> A) travelled</label>
+        <label class="mc-option" id="lbl-7-1"><input type="radio" name="q7" value="1"> B) are going to travel</label>
+        <label class="mc-option" id="lbl-7-2"><input type="radio" name="q7" value="2"> C) travel</label>
+      </div>
+      <div class="exp-note" id="exp1-7">"Going to" ("are going to travel") for future plans and intentions ("Next summer").</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-title">8. While we _______ in the park, it suddenly started to snow. <span class="fb-tag" id="fb1-8"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-8-0"><input type="radio" name="q8" value="0"> A) walked</label>
+        <label class="mc-option" id="lbl-8-1"><input type="radio" name="q8" value="1"> B) are walking</label>
+        <label class="mc-option" id="lbl-8-2"><input type="radio" name="q8" value="2"> C) were walking</label>
+      </div>
+      <div class="exp-note" id="exp1-8">Past Continuous ("were walking") for a long action in progress interrupted by a Past Simple action ("started").</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-title">9. Why _______ a coat today? It's very warm outside! <span class="fb-tag" id="fb1-9"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-9-0"><input type="radio" name="q9" value="0"> A) do you wear</label>
+        <label class="mc-option" id="lbl-9-1"><input type="radio" name="q9" value="1"> B) are you wearing</label>
+        <label class="mc-option" id="lbl-9-2"><input type="radio" name="q9" value="2"> C) did you wear</label>
+      </div>
+      <div class="exp-note" id="exp1-9">Present Continuous ("are you wearing") for something happening right now ("today").</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-title">10. They _______ to London two years ago. <span class="fb-tag" id="fb1-10"></span></div>
+      <div class="mc-options">
+        <label class="mc-option" id="lbl-10-0"><input type="radio" name="q10" value="0"> A) didn't move</label>
+        <label class="mc-option" id="lbl-10-1"><input type="radio" name="q10" value="1"> B) weren't moving</label>
+        <label class="mc-option" id="lbl-10-2"><input type="radio" name="q10" value="2"> C) don't move</label>
+      </div>
+      <div class="exp-note" id="exp1-10">Past Simple negative ("didn't move") with "two years ago".</div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" onclick="checkPart1()">Check Part 1</button>
+      <button type="button" class="btn btn-outline" onclick="showPart1()">Show Answers</button>
+      <button type="button" class="btn btn-secondary" onclick="resetPart1()">Reset</button>
+      <span class="part-score" id="score-p1"></span>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div id="tab2" class="tab-content">
+    <h2 class="section-title">Part 2 — Complete the Sentences (11–20)</h2>
+    <p class="instructions">Write the correct form of the verb in brackets. Use full forms or standard contractions (e.g., <em>don't, isn't, didn't, wasn't</em>).</p>
+
+    <div class="gap-box">
+      <div class="gap-row">
+        <span class="num-badge">11</span> Listen! Somebody <input type="text" id="g11" autocomplete="off"> (<strong>play</strong>) the piano upstairs. <span class="fb-tag" id="fb2-11"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">12</span> My father <input type="text" id="g12" autocomplete="off"> (<strong>not / work</strong>) on Sundays. He stays at home. <span class="fb-tag" id="fb2-12"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">13</span> What <input type="text" id="g13" autocomplete="off"> (<strong>you / do</strong>) when I called you last night? <span class="fb-tag" id="fb2-13"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">14</span> I bought some flour and eggs because I <input type="text" id="g14" autocomplete="off"> (<strong>make</strong>) a cake this afternoon. <span class="fb-tag" id="fb2-14"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">15</span> Yesterday morning, she <input type="text" id="g15" autocomplete="off"> (<strong>buy</strong>) a new laptop. <span class="fb-tag" id="fb2-15"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">16</span> Where <input type="text" id="g16" autocomplete="off"> (<strong>your parents / live</strong>)? In Madrid or in Valencia? <span class="fb-tag" id="fb2-16"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">17</span> We <input type="text" id="g17" autocomplete="off"> (<strong>not / watch</strong>) TV when the lights went out; we were reading. <span class="fb-tag" id="fb2-17"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">18</span> Did you enjoy the party? Yes, we <input type="text" id="g18" autocomplete="off"> (<strong>dance</strong>) for hours! <span class="fb-tag" id="fb2-18"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">19</span> Hurry up! The bus <input type="text" id="g19" autocomplete="off"> (<strong>leave</strong>) right now! <span class="fb-tag" id="fb2-19"></span>
+      </div>
+      <div class="gap-row">
+        <span class="num-badge">20</span> Look at that boy on the bicycle! He <input type="text" id="g20" autocomplete="off"> (<strong>fall</strong>)! <span class="fb-tag" id="fb2-20"></span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" onclick="checkPart2()">Check Part 2</button>
+      <button type="button" class="btn btn-outline" onclick="showPart2()">Show Answers</button>
+      <button type="button" class="btn btn-secondary" onclick="resetPart2()">Reset</button>
+      <span class="part-score" id="score-p2"></span>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div id="tab3" class="tab-content">
+    <h2 class="section-title">Part 3 — Mixed Tenses in a Story &amp; Email (21–30)</h2>
+    <p class="instructions">Read the email from Laura to her friend and select the best verb tense for each gap.</p>
+
+    <div class="story-box">
+      <p>Hi Ben,</p>
+      <p>
+        How are you? I <strong>(21)</strong>
+        <select id="s21">
+          <option value="">-- choose --</option>
+          <option value="write">write</option>
+          <option value="am writing">am writing</option>
+          <option value="wrote">wrote</option>
+        </select>
+        <span class="fb-tag" id="fb3-21"></span>
+        this email from a small café near my hotel in Edinburgh! Usually, I <strong>(22)</strong>
+        <select id="s22">
+          <option value="">-- choose --</option>
+          <option value="spend">spend</option>
+          <option value="am spending">am spending</option>
+          <option value="was spending">was spending</option>
+        </select>
+        <span class="fb-tag" id="fb3-22"></span>
+        my holidays at the beach, but this year I wanted something different.
+      </p>
+      <p>
+        Yesterday was amazing. In the morning, I <strong>(23)</strong>
+        <select id="s23">
+          <option value="">-- choose --</option>
+          <option value="visit">visit</option>
+          <option value="was visiting">was visiting</option>
+          <option value="visited">visited</option>
+        </select>
+        <span class="fb-tag" id="fb3-23"></span>
+        Edinburgh Castle. While I <strong>(24)</strong>
+        <select id="s24">
+          <option value="">-- choose --</option>
+          <option value="took">took</option>
+          <option value="was taking">was taking</option>
+          <option value="am taking">am taking</option>
+        </select>
+        <span class="fb-tag" id="fb3-24"></span>
+        photos of the city from the castle walls, I <strong>(25)</strong>
+        <select id="s25">
+          <option value="">-- choose --</option>
+          <option value="met">met</option>
+          <option value="was meeting">was meeting</option>
+          <option value="meet">meet</option>
+        </select>
+        <span class="fb-tag" id="fb3-25"></span>
+        an old friend from university! We were so surprised. In the afternoon, it <strong>(26)</strong>
+        <select id="s26">
+          <option value="">-- choose --</option>
+          <option value="didn't rain">didn't rain</option>
+          <option value="doesn't rain">doesn't rain</option>
+          <option value="isn't going to rain">isn't going to rain</option>
+        </select>
+        <span class="fb-tag" id="fb3-26"></span>
+        at all, so we walked around the Old Town for hours.
+      </p>
+      <p>
+        Right now, my friend <strong>(27)</strong>
+        <select id="s27">
+          <option value="">-- choose --</option>
+          <option value="buys">buys</option>
+          <option value="is buying">is buying</option>
+          <option value="bought">bought</option>
+        </select>
+        <span class="fb-tag" id="fb3-27"></span>
+        some postcards at the counter, and I <strong>(28)</strong>
+        <select id="s28">
+          <option value="">-- choose --</option>
+          <option value="drink">drink</option>
+          <option value="drank">drank</option>
+          <option value="am drinking">am drinking</option>
+        </select>
+        <span class="fb-tag" id="fb3-28"></span>
+        a hot chocolate.
+      </p>
+      <p>
+        What about our plans for tomorrow? We <strong>(29)</strong>
+        <select id="s29">
+          <option value="">-- choose --</option>
+          <option value="are going to climb">are going to climb</option>
+          <option value="climbed">climbed</option>
+          <option value="were climbing">were climbing</option>
+        </select>
+        <span class="fb-tag" id="fb3-29"></span>
+        Arthur's Seat early in the morning. And next week, when I get back home, I <strong>(30)</strong>
+        <select id="s30">
+          <option value="">-- choose --</option>
+          <option value="showed">showed</option>
+          <option value="am going to show">am going to show</option>
+          <option value="was showing">was showing</option>
+        </select>
+        <span class="fb-tag" id="fb3-30"></span>
+        you all my photos!
+      </p>
+      <p>See you soon,<br>Laura</p>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" onclick="checkPart3()">Check Part 3</button>
+      <button type="button" class="btn btn-outline" onclick="showPart3()">Show Answers</button>
+      <button type="button" class="btn btn-secondary" onclick="resetPart3()">Reset</button>
+      <span class="part-score" id="score-p3"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+var ansPart1 = { 1: 1, 2: 2, 3: 0, 4: 1, 5: 2, 6: 0, 7: 1, 8: 2, 9: 1, 10: 0 };
+
+var ansPart2 = {
+  11: ["is playing", "'s playing"],
+  12: ["does not work", "doesn't work"],
+  13: ["were you doing"],
+  14: ["am going to make", "'m going to make"],
+  15: ["bought"],
+  16: ["do your parents live"],
+  17: ["were not watching", "weren't watching"],
+  18: ["danced"],
+  19: ["is leaving", "'s leaving"],
+  20: ["is going to fall", "'s going to fall"]
+};
+
+var ansPart3 = {
+  21: "am writing",
+  22: "spend",
+  23: "visited",
+  24: "was taking",
+  25: "met",
+  26: "didn't rain",
+  27: "is buying",
+  28: "am drinking",
+  29: "are going to climb",
+  30: "am going to show"
+};
+
+var scores = { p1: 0, p2: 0, p3: 0 };
+
+function switchTab(tabId) {
+  var tabs = ["tab1", "tab2", "tab3"];
+  for (var i = 0; i < tabs.length; i++) {
+    document.getElementById(tabs[i]).className = "tab-content";
+    document.getElementById("btn-" + tabs[i]).className = "tab-btn";
+  }
+  document.getElementById(tabId).className = "tab-content active";
+  document.getElementById("btn-" + tabId).className = "tab-btn active";
+}
+
+function checkPart1() {
+  var pts = 0;
+  for (var q = 1; q <= 10; q++) {
+    var radios = document.getElementsByName("q" + q);
+    var fb = document.getElementById("fb1-" + q);
+    var selected = null;
+    for (var i = 0; i < radios.length; i++) {
+      document.getElementById("lbl-" + q + "-" + i).className = "mc-option";
+      if (radios[i].checked) selected = parseInt(radios[i].value, 10);
+    }
+    fb.className = "fb-tag";
+    if (selected !== null) {
+      var lbl = document.getElementById("lbl-" + q + "-" + selected);
+      if (selected === ansPart1[q]) {
+        lbl.className = "mc-option correct";
+        fb.textContent = "✓ Correct";
+        fb.className = "fb-tag ok";
+        pts++;
+      } else {
+        lbl.className = "mc-option incorrect";
+        fb.textContent = "✗ Incorrect";
+        fb.className = "fb-tag err";
+      }
+    } else {
+      fb.textContent = "";
+    }
+  }
+  scores.p1 = pts;
+  document.getElementById("score-p1").textContent = "Score: " + pts + " / 10";
+  updateGlobal();
+}
+
+function showPart1() {
+  for (var q = 1; q <= 10; q++) {
+    document.getElementById("lbl-" + q + "-" + ansPart1[q]).className = "mc-option correct";
+    document.getElementById("exp1-" + q).className = "exp-note visible";
+  }
+}
+
+function resetPart1() {
+  for (var q = 1; q <= 10; q++) {
+    var radios = document.getElementsByName("q" + q);
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].checked = false;
+      document.getElementById("lbl-" + q + "-" + i).className = "mc-option";
+    }
+    document.getElementById("fb1-" + q).textContent = "";
+    document.getElementById("exp1-" + q).className = "exp-note";
+  }
+  scores.p1 = 0;
+  document.getElementById("score-p1").textContent = "";
+  updateGlobal();
+}
+
+function normalize(str) {
+  return str.trim().toLowerCase().replace(/\s+/g, " ").replace(/’/g, "'");
+}
+
+function checkPart2() {
+  var pts = 0;
+  for (var q = 11; q <= 20; q++) {
+    var inp = document.getElementById("g" + q);
+    var fb = document.getElementById("fb2-" + q);
+    var val = normalize(inp.value);
+    var valid = ansPart2[q];
+    inp.className = "";
+    fb.className = "fb-tag";
+    if (val === "") {
+      fb.textContent = "";
+    } else if (valid.indexOf(val) !== -1) {
+      inp.className = "correct";
+      fb.textContent = "✓ Correct";
+      fb.className = "fb-tag ok";
+      pts++;
+    } else {
+      inp.className = "incorrect";
+      fb.textContent = "✗ Try again";
+      fb.className = "fb-tag err";
+    }
+  }
+  scores.p2 = pts;
+  document.getElementById("score-p2").textContent = "Score: " + pts + " / 10";
+  updateGlobal();
+}
+
+function showPart2() {
+  for (var q = 11; q <= 20; q++) {
+    var fb = document.getElementById("fb2-" + q);
+    fb.textContent = "Answer: " + ansPart2[q][0];
+    fb.className = "fb-tag ok";
+  }
+}
+
+function resetPart2() {
+  for (var q = 11; q <= 20; q++) {
+    var inp = document.getElementById("g" + q);
+    inp.value = "";
+    inp.className = "";
+    document.getElementById("fb2-" + q).textContent = "";
+  }
+  scores.p2 = 0;
+  document.getElementById("score-p2").textContent = "";
+  updateGlobal();
+}
+
+function checkPart3() {
+  var pts = 0;
+  for (var q = 21; q <= 30; q++) {
+    var sel = document.getElementById("s" + q);
+    var fb = document.getElementById("fb3-" + q);
+    sel.className = "";
+    fb.className = "fb-tag";
+    if (sel.value === "") {
+      fb.textContent = "";
+    } else if (sel.value === ansPart3[q]) {
+      sel.className = "correct";
+      fb.textContent = "✓";
+      fb.className = "fb-tag ok";
+      pts++;
+    } else {
+      sel.className = "incorrect";
+      fb.textContent = "✗";
+      fb.className = "fb-tag err";
+    }
+  }
+  scores.p3 = pts;
+  document.getElementById("score-p3").textContent = "Score: " + pts + " / 10";
+  updateGlobal();
+}
+
+function showPart3() {
+  for (var q = 21; q <= 30; q++) {
+    var fb = document.getElementById("fb3-" + q);
+    fb.textContent = "(" + ansPart3[q] + ")";
+    fb.className = "fb-tag ok";
+  }
+}
+
+function resetPart3() {
+  for (var q = 21; q <= 30; q++) {
+    var sel = document.getElementById("s" + q);
+    sel.value = "";
+    sel.className = "";
+    document.getElementById("fb3-" + q).textContent = "";
+  }
+  scores.p3 = 0;
+  document.getElementById("score-p3").textContent = "";
+  updateGlobal();
+}
+
+function updateGlobal() {
+  var total = scores.p1 + scores.p2 + scores.p3;
+  document.getElementById("global-score").textContent = "Total Score: " + total + " / 30";
+}
+</script>
+</body>
+</html>
